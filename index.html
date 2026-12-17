@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Website Order Form</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1f3a;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 50px}
+h1{margin:10px 0 6px;font-size:34px}.sub{color:#9fd8ff;margin-bottom:22px;line-height:1.5}
+.card{background:#fff;color:#14213d;border-radius:18px;padding:24px}
+label{display:block;font-weight:700;margin:18px 0 7px}input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px}
+textarea{min-height:90px}.hint{font-size:13px;color:#64748b;margin-top:5px}
+.pkg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pkg label{border:2px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin:0}
+.pkg input{width:auto}.price{font-size:24px;font-weight:800;color:#0284c7}
+button{width:100%;margin-top:26px;padding:16px;border:0;border-radius:12px;background:#0284c7;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:4px}
+@media(max-width:600px){.pkg{grid-template-columns:1fr}h1{font-size:28px}}
+</style></head><body><div class="wrap">
+<h1>Portfolio Website Order Form</h1>
+<p class="sub">Professional portfolio website for students &amp; freshers. Fill in your details and we will contact you on WhatsApp.<br>Demo: balaganesh-data-analyst.netlify.app</p>
+<div class="card" style="margin-bottom:18px;text-align:center">
+<h2 style="margin-top:0">Payment — Razorpay / UPI</h2>
+<p style="color:#475569;line-height:1.6">1. Choose your package amount below<br>2. Pay securely with Razorpay (UPI, card, netbanking) or scan the QR<br>3. Fill the order form and upload your payment screenshot</p>
+<p><a href="https://razorpay.me/@hiphopportfolioorder" target="_blank" rel="noopener" style="display:inline-block;background:#0b3d91;color:#fff;font-weight:800;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:18px">Pay Now with Razorpay</a></p>
+<p style="font-weight:800">Basic ₹699 &nbsp;·&nbsp; Standard ₹1,499 &nbsp;·&nbsp; Premium ₹2,499 &nbsp;·&nbsp; Professional ₹3,499</p>
+<img src="payment-qr.jpg" alt="UPI payment QR code - BALAGANESH R" style="width:100%;max-width:420px;border-radius:16px">
+<p style="font-size:18px">UPI ID: <strong>hiphopganesh@ptyes</strong></p>
+<p style="color:#475569">Name: BALAGANESH R</p>
+</div>
+<div class="card">
+<h2 style="margin-top:0">Order Details Form</h2>
+<form name="portfolio-order" method="POST" data-netlify="true" enctype="multipart/form-data" action="/success.html">
+<input type="hidden" name="form-name" value="portfolio-order">
+<label>Select Your Package *</label>
+<div class="pkg">
+<label><input type="radio" name="package" value="Basic ₹699" required><br>BASIC<div class="price">₹699</div>One Page Portfolio</label>
+<label><input type="radio" name="package" value="Standard ₹1499"><br>STANDARD<div class="price">₹1,499</div>Portfolio + Projects + Resume</label>
+<label><input type="radio" name="package" value="Premium ₹2499"><br>PREMIUM ⭐ Most Popular<div class="price">₹2,499</div>Premium Design + Animations</label>
+<label><input type="radio" name="package" value="Professional ₹3499"><br>PROFESSIONAL<div class="price">₹3,499</div>Custom Design + Domain Setup</label>
+</div>
+<label>Add-On Services (tick if needed)</label>
+<label class="check"><input type="checkbox" name="addon_domain" value="Custom Domain ₹799/year"><span>Custom Domain — ₹799/year</span></label>
+<label class="check"><input type="checkbox" name="addon_hosting" value="Premium Hosting ₹999/year"><span>Premium Hosting — ₹999/year</span></label>
+<label class="check"><input type="checkbox" name="addon_maintenance" value="Website Maintenance ₹499/year"><span>Website Maintenance — ₹499/year</span></label>
+<label>Full Name *</label><input name="full_name" required placeholder="Your full name">
+<label>WhatsApp Number *</label><input name="whatsapp" type="tel" required placeholder="10-digit WhatsApp number">
+<label>Email *</label><input name="email" type="email" required placeholder="you@example.com">
+<label>Who are you? *</label><select name="status" required><option value="">Please select</option><option>Student</option><option>Fresher</option><option>Working Professional</option><option>Freelancer / Business</option></select>
+<label>Target Job Role / Course *</label><input name="target_role" required placeholder="Example: Data Analyst / BCA Student">
+<label>College / Company</label><input name="college_company" placeholder="College or company name">
+<label>Skills *</label><textarea name="skills" required placeholder="Example: Python, SQL, Excel, Power BI"></textarea>
+<label>Projects Details *</label><textarea name="projects" required placeholder="Project name, tools used, and a short description of what you did"></textarea>
+<label>GitHub Link</label><input name="github" type="url" placeholder="https://github.com/username">
+<label>LinkedIn Link</label><input name="linkedin" type="url" placeholder="https://linkedin.com/in/username">
+<label>Upload Your Resume (Any File Format)</label><input name="resume_file" type="file">
+<div class="hint">All file formats accepted. Drive link is optional — or send it on WhatsApp.</div>
+<label>Resume Link (Google Drive) — Optional</label><input name="resume_link" type="url" placeholder="Resume Drive link">
+<label>Upload Your Photo (Any File Format)</label><input name="photo_file" type="file">
+<div class="hint">All file formats accepted. Drive link is optional — or send it on WhatsApp.</div>
+<label>Photo Link (Google Drive) — Optional</label><input name="photo_link" type="url" placeholder="Photo Drive link">
+<label>Colour / Style Preference</label><select name="style"><option>Dark Professional</option><option>Light Clean</option><option>Blue</option><option>Black &amp; Gold</option><option>Please suggest for me</option></select>
+<label>Website Name Preference</label><input name="site_name" placeholder="Example: yourname.netlify.app">
+<label>When do you need it? (Deadline)</label><input name="deadline" type="date">
+<label>Extra Details / Notes</label><textarea name="notes" placeholder="Anything else you want to tell us"></textarea>
+<label>Upload Payment Screenshot *</label><input name="payment_screenshot" type="file" required>
+<div class="hint">Pay using the UPI QR / UPI ID shown above, then upload the payment screenshot here.</div>
+<label class="check"><input type="checkbox" name="advance_agree" value="yes" required><span>I understand an advance payment is required to start the work, and I confirm my details are correct. *</span></label>
+<button type="submit">Submit Order Details</button>
+</form></div></div></body></html>
